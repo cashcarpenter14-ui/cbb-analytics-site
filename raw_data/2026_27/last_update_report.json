@@ -1,10 +1,10 @@
 {
-  "run_utc": "2026-11-29T21:11:01.153772+00:00",
+  "run_utc": "2026-11-29T23:34:15.142804+00:00",
   "start": "2026-11-01",
   "end": "2026-11-29",
-  "completed_games_found": 1265,
-  "games_in_season_file": 1408,
-  "new_boxscore_games": 1264,
-  "boxscore_rows_in_season_file": 2814,
+  "completed_games_found": 1286,
+  "games_in_season_file": 1429,
+  "new_boxscore_games": 1285,
+  "boxscore_rows_in_season_file": 2856,
   "errors": []
 }
