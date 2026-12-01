@@ -5,7 +5,7 @@ import json
 import requests
 import pandas as pd
 
-from model import simulate_matchup
+from model import simulate_matchup, round_half
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data" / "2026_27_candidate"
@@ -274,11 +274,11 @@ def main():
             raw_margin = raw_score1 - raw_score2
             raw_total = raw_score1 + raw_score2
 
-            adjusted_margin = raw_margin - margin_bias
-            adjusted_total = raw_total - total_bias
+            adjusted_margin = round_half(raw_margin - margin_bias)
+            adjusted_total = round_half(raw_total - total_bias)
 
-            adjusted_score1 = round((adjusted_total + adjusted_margin) / 2, 1)
-            adjusted_score2 = round((adjusted_total - adjusted_margin) / 2, 1)
+            adjusted_score1 = round((adjusted_total + adjusted_margin) / 2, 2)
+            adjusted_score2 = round((adjusted_total - adjusted_margin) / 2, 2)
 
             prediction_time = datetime.now(timezone.utc)
 
