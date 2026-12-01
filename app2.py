@@ -23,7 +23,7 @@ source = ORIGINAL_APP.read_text(encoding="utf-8")
 
 import os
 
-SEASON = os.environ.get("FRONEDGE_SEASON", "2025-26")
+SEASON = os.environ.get("FRONEDGE_SEASON", "2026-27")
 
 if SEASON == "2026-27":
     replacements = {
@@ -102,6 +102,32 @@ elif page == "Daily Slate 2.0":
         new_page + teams_marker,
         1,
     )
+
+
+# Use the redesigned Daily Slate as the public version.
+import re
+
+source = source.replace(
+    '            "Daily Slate 2.0",\n',
+    "",
+)
+
+source, count = re.subn(
+    r'^elif page == "Daily Slate":\s*\n.*?(?=^elif page == )',
+    "",
+    source,
+    count=1,
+    flags=re.MULTILINE | re.DOTALL,
+)
+
+if count != 1:
+    raise RuntimeError("Could not locate original Daily Slate.")
+
+source = source.replace(
+    'elif page == "Daily Slate 2.0":',
+    'elif page == "Daily Slate":',
+    1,
+)
 
 # Execute the complete application in this Streamlit session.
 exec(
