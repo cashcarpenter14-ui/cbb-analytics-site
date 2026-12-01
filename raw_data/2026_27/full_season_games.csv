@@ -1439,6 +1439,7 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401911280,2026-12-01,STATUS_FINAL,Fairleigh Dickinson Knights,Binghamton Bearcats,161,2066,76,70,False,2026-12-01T00:00Z,,
 401919034,2026-12-01,STATUS_FINAL,Wichita State Shockers,Southeast Missouri State Redhawks,2724,2546,97,70,False,2026-12-01T00:30Z,,
 401919737,2026-12-01,STATUS_FINAL,Evansville Purple Aces,Chicago State Cougars,339,2130,85,81,False,2026-12-01T01:00Z,,
+401921735,2026-12-01,STATUS_FINAL,Arizona State Sun Devils,Montana Grizzlies,9,149,72,57,False,2026-12-01T02:00Z,,
 401924954,2026-12-01,STATUS_FINAL,Houston Christian Huskies,Western Illinois Leathernecks,2277,2710,80,65,False,2026-12-01T01:00Z,,
 401925881,2026-12-01,STATUS_FINAL,South Dakota Coyotes,Montana State Bobcats,233,147,72,84,False,2026-12-01T01:00Z,,
 401926789,2026-12-01,STATUS_FINAL,Kennesaw State Owls,Florida A&M Rattlers,338,50,70,54,False,2026-12-01T00:00Z,,
