@@ -270,6 +270,11 @@ def simulate_matchup(team_stats_df, team1_name, team2_name, site_value="neutral"
         score1 -= HOME_COURT_POINTS / 2
         score2 += HOME_COURT_POINTS / 2
 
+    diagnostic_raw_score1 = score1
+    diagnostic_raw_score2 = score2
+    diagnostic_raw_margin = score1 - score2
+    diagnostic_raw_total = score1 + score2
+    
     raw_total = score1 + score2
 
     # --- DYNAMIC TOTAL CALIBRATION ---
@@ -287,6 +292,9 @@ def simulate_matchup(team_stats_df, team1_name, team2_name, site_value="neutral"
         score1 *= scale
         score2 *= scale
 
+    diagnostic_stabilized_margin = score1 - score2
+    diagnostic_stabilized_total = score1 + score2
+
     # --- POSTSEASON / NEUTRAL-SITE COMPRESSION ---
     # Tournament-style games tend to have tighter margins and more neutral-site variance.
     if site_value == "neutral":
@@ -297,6 +305,9 @@ def simulate_matchup(team_stats_df, team1_name, team2_name, site_value="neutral"
         # Slightly suppress neutral-site scoring environment
         score1 *= 0.985
         score2 *= 0.985
+
+    diagnostic_preclamp_margin = score1 - score2
+    diagnostic_preclamp_total = score1 + score2
 
     score1 = clamp(score1, 50, 105)
     score2 = clamp(score2, 50, 105)
@@ -397,7 +408,7 @@ def simulate_matchup(team_stats_df, team1_name, team2_name, site_value="neutral"
     if possessions > 69 and avg_off > 110:
         game_style = "Shootout"
 
-    elif possessions < 66 and avg_def < 98:
+    elif possessions < 66 and avg_off < 98:
         game_style = "Grindfest"
 
     elif margin >= 18:
@@ -445,4 +456,10 @@ def simulate_matchup(team_stats_df, team1_name, team2_name, site_value="neutral"
         "win_prob2": round(win_prob2, 4),
         "box_score_team1": box1,
         "box_score_team2": box2,
+        "diagnostic_raw_margin": diagnostic_raw_margin,
+        "diagnostic_raw_total": diagnostic_raw_total,
+        "diagnostic_stabilized_margin": diagnostic_stabilized_margin,
+        "diagnostic_stabilized_total": diagnostic_stabilized_total,
+        "diagnostic_preclamp_margin": diagnostic_preclamp_margin,
+        "diagnostic_preclamp_total": diagnostic_preclamp_total,
     }
