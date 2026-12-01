@@ -38,7 +38,7 @@ def get_espn_results_for_date(game_date):
             continue
 
         status = event.get("status", {}).get("type", {})
-        if not status.get("completed", False):
+        if status.get("name") != "STATUS_FINAL":
             continue
 
         competitors = competitions[0].get("competitors", [])
@@ -101,12 +101,14 @@ def main():
         return
 
     updated = 0
+    retrieval_errors = []
 
     for game_date in sorted(pending["game_date"].dropna().unique()):
         try:
             results = get_espn_results_for_date(game_date)
         except Exception as exc:
             print(f"ESPN error for {game_date}: {exc}")
+            retrieval_errors.append(f"{game_date}: {exc}")
             continue
 
         for idx, row in pending[
@@ -133,8 +135,16 @@ def main():
             df.at[idx, "actual_score2"] = scores[team2]
             updated += 1
 
+    if retrieval_errors:
+        raise RuntimeError(
+            "Results retrieval failed: "
+            + "; ".join(retrieval_errors)
+        )
+
     if updated:
-        df.to_csv(PREDICTIONS_PATH, index=False)
+        temp_path = PREDICTIONS_PATH.with_suffix(".tmp")
+        df.to_csv(temp_path, index=False)
+        temp_path.replace(PREDICTIONS_PATH)
 
     print(f"Updated completed games: {updated}")
     print(f"Prediction file: {PREDICTIONS_PATH}")

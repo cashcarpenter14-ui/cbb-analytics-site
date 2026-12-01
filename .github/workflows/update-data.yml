@@ -54,18 +54,27 @@ jobs:
           echo "Required scripts and inputs exist."
 
       - name: Collect latest ESPN games and box scores
+        id: collect
+        continue-on-error: true
         run: |
           python update_2026_27_data.py
 
       - name: Run 2026-27 pipeline
+        id: pipeline
+        continue-on-error: true
+        if: steps.collect.outcome == 'success'
         run: |
           python pipeline_2026_27.py
 
       - name: Save pregame predictions
+        id: predictions
+        continue-on-error: true
         run: |
           python save_daily_predictions_2026_27.py
 
       - name: Update completed game results
+        id: results
+        continue-on-error: true
         run: |
           python update_results_2026_27.py
 
@@ -85,4 +94,21 @@ jobs:
           else
             git commit -m "Update FronEdge 2026-27 data"
             git push
+          fi
+
+      - name: Report update failures
+        if: always()
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
+          PIPELINE: ${{ steps.pipeline.outcome }}
+          PREDICTIONS: ${{ steps.predictions.outcome }}
+          RESULTS: ${{ steps.results.outcome }}
+        run: |
+          echo "Collection: $COLLECT"
+          echo "Pipeline: $PIPELINE"
+          echo "Predictions: $PREDICTIONS"
+          echo "Results: $RESULTS"
+          if [ "$COLLECT" != "success" ] || [ "$PIPELINE" != "success" ] || [ "$PREDICTIONS" != "success" ] || [ "$RESULTS" != "success" ]; then
+            echo "::error::One or more update stages failed."
+            exit 1
           fi

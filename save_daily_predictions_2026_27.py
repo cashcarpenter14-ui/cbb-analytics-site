@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import json
 import requests
 import pandas as pd
@@ -19,7 +20,7 @@ ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/
 
 
 def get_target_date():
-    return datetime.now().strftime("%Y%m%d")
+    return datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
 
 
 def load_model_adjustments():
@@ -165,15 +166,14 @@ def get_games_for_date(target_date):
         print(f"Using ESPN schedule. Games found: {len(espn_games)}")
         return espn_games
 
-    local_games = get_local_schedule_games(target_date)
-    print(f"Using local fallback. Games found: {len(local_games)}")
-    return local_games
+    print("No eligible ESPN pregame events.")
+    return pd.DataFrame()
 
 
 def load_existing_predictions():
     if PREDICTIONS_PATH.exists():
         try:
-            return pd.read_csv(PREDICTIONS_PATH)
+            return pd.read_csv(PREDICTIONS_PATH, dtype={"game_id": str})
         except pd.errors.EmptyDataError:
             pass
 
@@ -223,20 +223,30 @@ def main():
 
     new_rows = []
 
+    saved_ids = set(
+        existing_df.get(
+            "game_id", pd.Series(dtype=str)
+        ).dropna().astype(str).str.strip()
+    )
+
+    prediction_errors = []
+
     for _, game in games_df.iterrows():
         team1 = str(game["team1"]).strip()
         team2 = str(game["team2"]).strip()
         site = str(game.get("site", "neutral")).strip()
         game_date = str(game["game_date"]).strip()
 
-        already_saved = (
-            (existing_df["game_date"].astype(str) == game_date)
-            & (existing_df["team1"].astype(str) == team1)
-            & (existing_df["team2"].astype(str) == team2)
-        ).any()
+        game_id = game.get("game_id")
 
-        if already_saved:
-            print(f"Skipping already saved: {team1} vs {team2}")
+        if pd.isna(game_id):
+            print("Skipping event without game ID.")
+            continue
+
+        game_id = str(game_id).strip()
+
+        if not game_id or game_id in saved_ids:
+            print(f"Skipping already saved game: {game_id}")
             continue
 
         if team1 not in team_stats_df["Team"].values or team2 not in team_stats_df["Team"].values:
@@ -306,10 +316,19 @@ def main():
                 "pregame_verified": True,
             })
 
+            saved_ids.add(str(game_id).strip())
             print(f"Saved: {team1} vs {team2}")
 
         except Exception as e:
-            print(f"Error: {team1} vs {team2} → {e}")
+            message = f"{team1} vs {team2}: {e}"
+            prediction_errors.append(message)
+            print(f"Error: {message}")
+
+    if prediction_errors:
+        raise RuntimeError(
+            "Prediction generation errors: "
+            + "; ".join(prediction_errors)
+        )
 
     if not new_rows:
         print("No new predictions added.")
@@ -322,7 +341,9 @@ def main():
     else:
         final_df = pd.concat([existing_df, new_df], ignore_index=True)
 
-    final_df.to_csv(PREDICTIONS_PATH, index=False)
+    temp_path = PREDICTIONS_PATH.with_suffix(".tmp")
+    final_df.to_csv(temp_path, index=False)
+    temp_path.replace(PREDICTIONS_PATH)
 
     print(f"Added {len(new_rows)} games.")
     print("Saved to model_predictions.csv")
