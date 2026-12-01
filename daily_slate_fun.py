@@ -1,7 +1,7 @@
 
 """
 FronEdge Metrics
-Daily Slate 2.0
+Daily Slate
 
 Includes:
 - ESPN daily schedule
@@ -967,7 +967,7 @@ def _render_matchup_court(
 
 
 # ============================================================
-# DAILY SLATE 2.0
+# DAILY SLATE
 # ============================================================
 
 def render_fun_daily_slate(
@@ -976,7 +976,7 @@ def render_fun_daily_slate(
     get_team_logo=None,
 ):
     """
-    Main Daily Slate 2.0 function.
+    Main Daily Slate function.
     Called by app.py / app2.py.
     """
 
@@ -996,7 +996,7 @@ def render_fun_daily_slate(
         </div>
 
         <div class="fe2-title">
-            DAILY SLATE 2.0
+            DAILY SLATE
         </div>
     </div>
 
