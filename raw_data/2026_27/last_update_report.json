@@ -1,11 +1,11 @@
 {
-  "run_utc": "2026-12-07T20:30:17.261712+00:00",
+  "run_utc": "2026-12-08T02:49:28.888411+00:00",
   "start": "2026-11-01",
-  "end": "2026-12-07",
-  "completed_games_found": 1607,
-  "games_in_season_file": 1750,
-  "new_boxscore_games": 1605,
-  "boxscore_rows_in_season_file": 3496,
+  "end": "2026-12-08",
+  "completed_games_found": 1619,
+  "games_in_season_file": 1762,
+  "new_boxscore_games": 1617,
+  "boxscore_rows_in_season_file": 3520,
   "errors": [
     {
       "game_id": "401928625",
