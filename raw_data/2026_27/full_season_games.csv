@@ -1858,4 +1858,5 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401921100,2026-12-11,STATUS_FINAL,Rice Owls,Nicholls Colonels,242,2447,88,59,False,2026-12-11T01:00Z,,
 401924269,2026-12-11,STATUS_FINAL,Illinois State Redbirds,Long Beach State Beach,2287,299,78,54,False,2026-12-11T00:00Z,,
 401925034,2026-12-11,STATUS_FINAL,McNeese Cowboys,Southern Miss Golden Eagles,2377,2572,83,68,False,2026-12-11T00:30Z,,
+401926231,2026-12-11,STATUS_FINAL,UTSA Roadrunners,Denver Pioneers,2636,2172,73,81,False,2026-12-11T17:00Z,,
 401927394,2026-12-11,STATUS_FINAL,Howard Bison,Loyola Chicago Ramblers,47,2350,61,71,False,2026-12-11T01:00Z,,
