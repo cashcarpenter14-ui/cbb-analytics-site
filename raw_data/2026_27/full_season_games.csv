@@ -1992,3 +1992,8 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401929360,2026-12-13,STATUS_FINAL,Arkansas Razorbacks,UT Arlington Mavericks,8,250,101,71,False,2026-12-13T22:00Z,,
 401917571,2026-12-14,STATUS_FINAL,Loyola Marymount Lions,McNeese Cowboys,2351,2377,56,75,True,2026-12-14T00:00Z,,
 401921890,2026-12-14,STATUS_FINAL,Washington Huskies,UCLA Bruins,264,26,78,91,False,2026-12-14T01:00Z,,
+401922235,2026-12-14,STATUS_FINAL,Sacred Heart Pioneers,Queens University Royals,2529,2511,85,89,False,2026-12-14T16:00Z,,
+401920764,2026-12-15,STATUS_FINAL,Belmont Bruins,Charleston Cougars,2057,232,81,74,False,2026-12-15T00:30Z,,
+401921750,2026-12-15,STATUS_FINAL,Cincinnati Bearcats,Stetson Hatters,2132,56,89,64,False,2026-12-15T00:00Z,,
+401926737,2026-12-15,STATUS_FINAL,UT Martin Skyhawks,Northwestern State Demons,2630,2466,65,72,False,2026-12-15T00:00Z,,
+401926860,2026-12-15,STATUS_FINAL,Howard Bison,Towson Tigers,47,119,49,78,False,2026-12-15T00:00Z,,
