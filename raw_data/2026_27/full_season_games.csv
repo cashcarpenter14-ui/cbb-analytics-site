@@ -2085,6 +2085,7 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401928816,2026-12-17,STATUS_FINAL,Toledo Rockets,Oakland Golden Grizzlies,2649,2473,84,83,False,2026-12-17T00:00Z,,
 401906812,2026-12-18,STATUS_FINAL,Oklahoma Sooners,Jackson State Tigers,201,2296,100,58,False,2026-12-18T02:00Z,,
 401909691,2026-12-18,STATUS_FINAL,Duke Blue Devils,Grambling Tigers,150,2755,99,64,False,2026-12-18T01:00Z,,
+401911235,2026-12-18,STATUS_FINAL,Loyola Chicago Ramblers,Florida Atlantic Owls,2350,2226,72,50,True,2026-12-18T19:00Z,,
 401911528,2026-12-18,STATUS_FINAL,UC Davis Aggies,Idaho State Bengals,302,304,83,58,False,2026-12-18T02:00Z,,
 401919026,2026-12-18,STATUS_FINAL,UAB Blazers,Middle Tennessee Blue Raiders,5,2393,70,83,False,2026-12-18T00:30Z,,
 401920730,2026-12-18,STATUS_FINAL,Iowa Hawkeyes,Bethune-Cookman Wildcats,2294,2065,66,58,False,2026-12-18T02:00Z,,
@@ -2095,4 +2096,5 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401924782,2026-12-18,STATUS_FINAL,Wagner Seahawks,Manhattan Jaspers,2681,2363,71,81,False,2026-12-18T00:00Z,,
 401924957,2026-12-18,STATUS_FINAL,Houston Christian Huskies,Nicholls Colonels,2277,2447,85,61,False,2026-12-18T01:30Z,,
 401925634,2026-12-18,STATUS_FINAL,Liberty Flames,Coppin State Eagles,2335,2154,81,62,False,2026-12-18T00:00Z,,
+401925825,2026-12-18,STATUS_FINAL,UIC Flames,Charlotte 49ers,82,2429,63,67,False,2026-12-18T17:00Z,,
 401928809,2026-12-18,STATUS_FINAL,North Dakota Fighting Hawks,Green Bay Phoenix,155,2739,87,80,False,2026-12-18T01:00Z,,
