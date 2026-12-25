@@ -2081,7 +2081,7 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401922256,2026-12-17,STATUS_FINAL,West Florida Argonauts,Alabama State Hornets,2697,2011,57,58,False,2026-12-17T00:00Z,,
 401922513,2026-12-17,STATUS_FINAL,Murray State Racers,Illinois State Redbirds,93,2287,95,69,False,2026-12-17T23:00Z,,
 401925834,2026-12-17,STATUS_FINAL,North Texas Mean Green,Winthrop Eagles,249,2737,74,67,False,2026-12-17T01:00Z,,
-401926075,2026-12-17,STATUS_FINAL,Oregon Ducks,Southern Jaguars,2483,2582,100,85,False,2026-12-17T03:30Z,,
+401926075,2026-12-17,STATUS_FINAL,Oregon Ducks,Southern Jaguars,2483,2582,100,84,False,2026-12-17T03:30Z,,
 401928816,2026-12-17,STATUS_FINAL,Toledo Rockets,Oakland Golden Grizzlies,2649,2473,84,83,False,2026-12-17T00:00Z,,
 401906812,2026-12-18,STATUS_FINAL,Oklahoma Sooners,Jackson State Tigers,201,2296,100,58,False,2026-12-18T02:00Z,,
 401909691,2026-12-18,STATUS_FINAL,Duke Blue Devils,Grambling Tigers,150,2755,99,64,False,2026-12-18T01:00Z,,
