@@ -1715,7 +1715,7 @@ game_date,team1,team2,site,model_score1,model_score2,model_margin_team1,model_to
 2026-12-23,Dayton Flyers,SE Louisiana Lions,team1_home,86.0,63.0,23.0,149.0,0.9845,0.0155,71.0,54.0,,,401911194,2026-12-24T00:00:00+00:00,2026-12-23T14:41:00.390530+00:00,True
 2026-12-23,Seton Hall Pirates,St. John's Red Storm,team1_home,77.0,81.0,-4.0,158.0,0.3654,0.6346,68.0,75.0,,,401920577,2026-12-24T01:00:00+00:00,2026-12-23T14:41:00.392184+00:00,True
 2026-12-23,Arizona State Sun Devils,Idaho Vandals,team1_home,87.0,68.0,19.0,155.0,0.9629,0.0371,72.0,60.0,,,401921738,2026-12-24T01:00:00+00:00,2026-12-23T14:41:00.393816+00:00,True
-2026-12-28,Old Dominion Monarchs,Charleston Southern Buccaneers,team1_home,81.0,68.0,13.0,149.0,0.8858,0.1142,,,,,401911388,2026-12-28T22:00:00+00:00,2026-12-28T17:33:06.768178+00:00,True
+2026-12-28,Old Dominion Monarchs,Charleston Southern Buccaneers,team1_home,81.0,68.0,13.0,149.0,0.8858,0.1142,84.0,83.0,,,401911388,2026-12-28T22:00:00+00:00,2026-12-28T17:33:06.768178+00:00,True
 2026-12-28,Ole Miss Rebels,Jackson State Tigers,team1_home,90.0,58.0,32.0,148.0,0.9977,0.0023,,,,,401921041,2026-12-29T00:00:00+00:00,2026-12-28T17:33:06.769979+00:00,True
 2026-12-28,Kentucky Wildcats,Gardner-Webb Runnin' Bulldogs,team1_home,86.0,65.0,21.0,151.0,0.9741,0.0259,,,,,401911400,2026-12-29T00:00:00+00:00,2026-12-28T17:33:06.771478+00:00,True
 2026-12-28,Texas Tech Red Raiders,Mississippi Valley State Delta Devils,team1_home,88.0,57.0,31.0,145.0,0.9993,0.0007,,,,,401921138,2026-12-29T00:30:00+00:00,2026-12-28T17:33:06.773353+00:00,True

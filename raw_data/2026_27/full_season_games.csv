@@ -2376,3 +2376,4 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401911194,2026-12-24,STATUS_FINAL,Dayton Flyers,SE Louisiana Lions,2168,2545,71,54,False,2026-12-24T00:00Z,,
 401920577,2026-12-24,STATUS_FINAL,Seton Hall Pirates,St. John's Red Storm,2550,2599,68,75,False,2026-12-24T01:00Z,,
 401921738,2026-12-24,STATUS_FINAL,Arizona State Sun Devils,Idaho Vandals,9,70,72,60,False,2026-12-24T01:00Z,,
+401911388,2026-12-28,STATUS_FINAL,Old Dominion Monarchs,Charleston Southern Buccaneers,295,2127,84,83,False,2026-12-28T22:00Z,,
