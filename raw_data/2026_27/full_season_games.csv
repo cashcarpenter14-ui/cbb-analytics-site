@@ -2382,6 +2382,7 @@ game_id,date,status,home_team,away_team,home_team_id,away_team_id,home_score,awa
 401909749,2026-12-29,STATUS_FINAL,Arizona Wildcats,Incarnate Word Cardinals,12,2916,91,61,False,2026-12-29T02:00Z,,
 401911400,2026-12-29,STATUS_FINAL,Kentucky Wildcats,Gardner-Webb Runnin' Bulldogs,96,2241,73,60,False,2026-12-29T00:00Z,,
 401917946,2026-12-29,STATUS_FINAL,Central Arkansas Bears,Stetson Hatters,2110,56,79,77,False,2026-12-29T00:30Z,,
+401918095,2026-12-29,STATUS_FINAL,Clemson Tigers,Virginia Cavaliers,228,258,65,74,False,2026-12-29T17:00Z,,
 401921041,2026-12-29,STATUS_FINAL,Ole Miss Rebels,Jackson State Tigers,145,2296,94,49,False,2026-12-29T00:00Z,,
 401921138,2026-12-29,STATUS_FINAL,Texas Tech Red Raiders,Mississippi Valley State Delta Devils,2641,2400,93,55,False,2026-12-29T00:30Z,,
 401921814,2026-12-29,STATUS_FINAL,LSU Tigers,Washington State Cougars,99,265,86,63,False,2026-12-29T01:00Z,,
